@@ -22,6 +22,14 @@ categories:
   - type: 'pre-exclude'
     when:
       label: 'skip-changelog'
+  # Dependency bumps are always a patch release, whatever semver label
+  # Dependabot adds. exclusive: true stops the version-resolver categories
+  # below from also matching these pull requests.
+  - type: 'version-resolver'
+    semver-increment: 'patch'
+    exclusive: true
+    when:
+      label: 'dependencies'
   - type: 'version-resolver'
     semver-increment: 'major'
     when:
